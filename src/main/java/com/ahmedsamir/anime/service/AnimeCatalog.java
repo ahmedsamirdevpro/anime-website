@@ -2,14 +2,17 @@ package com.ahmedsamir.anime.service;
 
 import com.ahmedsamir.anime.exception.AnimeNotFoundException;
 import com.ahmedsamir.anime.model.Anime;
+
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class AnimeCatalog {
 
-    private final List<Anime> animes = List.of(
+    private final List<Anime> animes = new ArrayList<>(List.of(
             new Anime(
                     1L,
                     "Fullmetal Alchemist: Brotherhood",
@@ -31,7 +34,7 @@ public class AnimeCatalog {
                     2006,
                     "A student discovers a notebook with deadly powers."
             )
-    );
+    ));
 
     public List<Anime> findAll() {
         return animes;
@@ -39,8 +42,22 @@ public class AnimeCatalog {
 
     public Anime findById(Long id) {
         return animes.stream()
-                .filter(anime -> anime.getId().equals(id))
+                .filter(anime -> Objects.equals(anime.getId(), id))
                 .findFirst()
                 .orElseThrow(() -> new AnimeNotFoundException(id));
+    }
+
+    public Anime save(Anime anime) {
+        long nextId = animes.stream()
+                .map(Anime::getId)
+                .filter(Objects::nonNull)
+                .mapToLong(Long::longValue)
+                .max()
+                .orElse(0L) + 1L;
+
+        anime.setId(nextId);
+        animes.add(anime);
+
+        return anime;
     }
 }
