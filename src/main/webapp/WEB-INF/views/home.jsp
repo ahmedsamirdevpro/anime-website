@@ -1,3 +1,4 @@
+
 <%@ page contentType="text/html;charset=UTF-8" session="false" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
@@ -123,20 +124,56 @@
 
                 <article class="anime-card">
 
-                    <div class="anime-poster">
-                        <span class="poster-kicker">
-                            ANIMEVERSE SELECT
-                        </span>
+                    <!-- Real uploaded image, or CSS fallback -->
+                    <div class="anime-poster${not empty anime.imageUrl ? ' has-image' : ''}">
 
-                        <span class="poster-number">
-                            0<c:out value="${status.count}"/>
-                        </span>
+                        <c:choose>
+                            <c:when test="${not empty anime.imageUrl}">
+
+                                <img
+                                    class="anime-poster-image"
+                                    src="${pageContext.request.contextPath}${anime.imageUrl}"
+                                    alt="Anime poster"
+                                    loading="lazy">
+
+                                <div class="anime-poster-scrim"></div>
+
+                                <span class="poster-kicker">
+                                    ANIMEVERSE SELECT
+                                </span>
+
+                                <span class="poster-number">
+                                    #<c:out value="${anime.id}"/>
+                                </span>
+
+                            </c:when>
+
+                            <c:otherwise>
+
+                                <span class="poster-kicker">
+                                    ANIMEVERSE SELECT
+                                </span>
+
+                                <span class="poster-number">
+                                    0<c:out value="${status.count}"/>
+                                </span>
+
+                            </c:otherwise>
+                        </c:choose>
+
                     </div>
 
                     <div class="anime-card-body">
 
                         <p class="card-meta">
-                            <c:out value="${anime.genre}"/>
+                            <c:choose>
+                                <c:when test="${not empty anime.genre}">
+                                    <c:out value="${anime.genre}"/>
+                                </c:when>
+                                <c:otherwise>
+                                    ANIME COLLECTION
+                                </c:otherwise>
+                            </c:choose>
                         </p>
 
                         <h3>
@@ -144,7 +181,14 @@
                         </h3>
 
                         <p class="card-description">
-                            <c:out value="${anime.synopsis}"/>
+                            <c:choose>
+                                <c:when test="${not empty anime.synopsis}">
+                                    <c:out value="${anime.synopsis}"/>
+                                </c:when>
+                                <c:otherwise>
+                                    Discover this title and explore its story.
+                                </c:otherwise>
+                            </c:choose>
                         </p>
 
                         <c:url var="detailsUrl"
@@ -155,6 +199,7 @@
                         </a>
 
                     </div>
+
                 </article>
 
             </c:forEach>
@@ -185,6 +230,7 @@
 
 <footer class="site-footer">
     <div class="site-shell footer-inner">
+
         <a class="brand"
            href="${pageContext.request.contextPath}/">
             <span class="brand-mark">✦</span>
@@ -192,6 +238,7 @@
         </a>
 
         <span>Discover stories. Explore new worlds.</span>
+
     </div>
 </footer>
 

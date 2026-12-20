@@ -1,3 +1,4 @@
+
 <%@ page contentType="text/html;charset=UTF-8" session="false" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
@@ -52,7 +53,6 @@
 
 <main class="site-shell">
 
-    <!-- Page introduction -->
     <section class="page-top">
 
         <span class="eyebrow">
@@ -71,15 +71,12 @@
 
     </section>
 
-    <!-- Collection heading -->
     <section class="section">
 
         <div class="section-heading">
             <div>
                 <h2>Explore the collection</h2>
-                <p>
-                    Browse the titles available in AnimeVerse.
-                </p>
+                <p>Browse the titles available in AnimeVerse.</p>
             </div>
 
             <a class="btn btn-secondary"
@@ -89,6 +86,7 @@
         </div>
 
         <c:choose>
+
             <c:when test="${empty animes}">
 
                 <div class="panel">
@@ -119,14 +117,43 @@
 
                         <article class="anime-card">
 
-                            <div class="anime-poster">
-                                <span class="poster-kicker">
-                                    ANIMEVERSE SELECT
-                                </span>
+                            <!-- Real uploaded image, or CSS fallback -->
+                            <div class="anime-poster${not empty anime.imageUrl ? ' has-image' : ''}">
 
-                                <span class="poster-number">
-                                    <c:out value="${status.count}"/>
-                                </span>
+                                <c:choose>
+                                    <c:when test="${not empty anime.imageUrl}">
+
+                                        <img
+                                            class="anime-poster-image"
+                                            src="${pageContext.request.contextPath}${anime.imageUrl}"
+                                            alt="Anime poster"
+                                            loading="lazy">
+
+                                        <div class="anime-poster-scrim"></div>
+
+                                        <span class="poster-kicker">
+                                            ANIMEVERSE SELECT
+                                        </span>
+
+                                        <span class="poster-number">
+                                            #<c:out value="${anime.id}"/>
+                                        </span>
+
+                                    </c:when>
+
+                                    <c:otherwise>
+
+                                        <span class="poster-kicker">
+                                            ANIMEVERSE SELECT
+                                        </span>
+
+                                        <span class="poster-number">
+                                            <c:out value="${status.count}"/>
+                                        </span>
+
+                                    </c:otherwise>
+                                </c:choose>
+
                             </div>
 
                             <div class="anime-card-body">
@@ -152,8 +179,7 @@
                                             <c:out value="${anime.synopsis}"/>
                                         </c:when>
                                         <c:otherwise>
-                                            Discover this title and explore
-                                            its story.
+                                            Discover this title and explore its story.
                                         </c:otherwise>
                                     </c:choose>
                                 </p>
@@ -169,7 +195,14 @@
 
                                     <c:if test="${anime.episodes > 0}">
                                         <span>
-                                            · <c:out value="${anime.episodes}"/> episodes
+                                            · <c:out value="${anime.episodes}"/>
+                                            episodes
+                                        </span>
+                                    </c:if>
+
+                                    <c:if test="${not empty anime.releaseDate}">
+                                        <span>
+                                            · <c:out value="${anime.releaseDate}"/>
                                         </span>
                                     </c:if>
 
@@ -178,8 +211,7 @@
                                 <c:url var="detailsUrl"
                                        value="/animes/${anime.id}"/>
 
-                                <a class="card-link"
-                                   href="${detailsUrl}">
+                                <a class="card-link" href="${detailsUrl}">
                                     View details <span>↗</span>
                                 </a>
 
@@ -192,22 +224,18 @@
                 </div>
 
             </c:otherwise>
+
         </c:choose>
 
     </section>
 
-    <!-- Call to action -->
     <section class="panel">
 
         <div class="section-heading">
             <div>
                 <span class="eyebrow">GROW YOUR COLLECTION</span>
-
                 <h2>Know a great anime?</h2>
-
-                <p>
-                    Add another title to the AnimeVerse collection.
-                </p>
+                <p>Add another title to the AnimeVerse collection.</p>
             </div>
 
             <a class="btn btn-primary"

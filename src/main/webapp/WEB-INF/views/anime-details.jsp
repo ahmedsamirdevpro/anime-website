@@ -1,3 +1,4 @@
+
 <%@ page contentType="text/html;charset=UTF-8" session="false" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
@@ -54,12 +55,12 @@
 
 <main class="site-shell">
 
-    <div class="page-top">
+    <section class="page-top">
         <a class="card-link"
            href="${pageContext.request.contextPath}/animes">
             ← Back to collection
         </a>
-    </div>
+    </section>
 
     <section class="details-hero">
 
@@ -98,6 +99,7 @@
             </p>
 
             <div class="details-actions">
+
                 <a class="btn btn-primary"
                    href="${pageContext.request.contextPath}/animes">
                     Explore more anime →
@@ -107,12 +109,28 @@
                    href="${pageContext.request.contextPath}/">
                     Back to Home
                 </a>
+
             </div>
 
         </div>
 
-        <div class="details-art" aria-hidden="true">
-            <div class="anime-poster">
+        <div class="details-art">
+
+            <div class="anime-poster${not empty anime.imageUrl ? ' has-image' : ''}">
+
+                <c:choose>
+                    <c:when test="${not empty anime.imageUrl}">
+
+                        <img
+                            class="anime-poster-image"
+                            src="${pageContext.request.contextPath}${anime.imageUrl}"
+                            alt="Anime poster">
+
+                        <div class="anime-poster-scrim"></div>
+
+                    </c:when>
+                </c:choose>
+
                 <span class="poster-kicker">
                     ANIMEVERSE COLLECTION
                 </span>
@@ -120,7 +138,9 @@
                 <span class="poster-number">
                     #<c:out value="${anime.id}"/>
                 </span>
+
             </div>
+
         </div>
 
     </section>
@@ -163,7 +183,9 @@
                         <c:when test="${anime.episodes > 0}">
                             <c:out value="${anime.episodes}"/>
                         </c:when>
-                        <c:otherwise>Not specified</c:otherwise>
+                        <c:otherwise>
+                            Not specified
+                        </c:otherwise>
                     </c:choose>
                 </span>
             </div>
@@ -175,7 +197,9 @@
                         <c:when test="${not empty anime.releaseDate}">
                             <c:out value="${anime.releaseDate}"/>
                         </c:when>
-                        <c:otherwise>Not specified</c:otherwise>
+                        <c:otherwise>
+                            Not specified
+                        </c:otherwise>
                     </c:choose>
                 </span>
             </div>

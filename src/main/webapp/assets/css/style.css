@@ -887,3 +887,62 @@ img {
 .not-found-card .hero-actions {
     justify-content: center;
 }
+
+/* Uploaded anime posters */
+
+.anime-poster.has-image {
+    position: relative;
+    isolation: isolate;
+    padding: 18px;
+    background: #111522;
+}
+
+.anime-poster.has-image::before,
+.anime-poster.has-image::after {
+    display: none;
+}
+
+.anime-poster-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.anime-poster-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+            to top,
+            rgba(5, 7, 15, 0.82),
+            rgba(5, 7, 15, 0.05) 70%
+    );
+    pointer-events: none;
+}
+
+.anime-poster.has-image .poster-kicker,
+.anime-poster.has-image .poster-number {
+    z-index: 2;
+    position: relative;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.details-art .anime-poster.has-image {
+    width: 200px;
+    height: 260px;
+    min-height: 260px;
+    padding: 18px;
+    transform: rotate(0deg);
+}
+
+@media (max-width: 700px) {
+    .details-art .anime-poster.has-image {
+        width: 165px;
+        height: 215px;
+        min-height: 215px;
+    }
+}

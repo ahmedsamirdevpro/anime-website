@@ -30,6 +30,8 @@ public class Anime {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate releaseDate;
 
+    private String imageUrl;
+
     public Anime() {
     }
 
@@ -96,4 +98,8 @@ public class Anime {
     public void setReleaseDate(LocalDate releaseDate) {
         this.releaseDate = releaseDate;
     }
+
+    public String getImageUrl() {return imageUrl;}
+
+    public void setImageUrl(String imageUrl) {this.imageUrl = imageUrl;}
 }
